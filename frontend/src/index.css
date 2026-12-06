@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-cream-50 font-sans text-moss-900 antialiased;
+}
+
+/* Biurka na planie (SVG) */
+.desk:focus-visible {
+  outline: 2px solid #27341d;
+  outline-offset: 2px;
+}
+
+.desk-interactive {
+  cursor: pointer;
+}
+
+.desk-interactive:hover .desk-body {
+  stroke-width: 2.5;
+}
+
+.desk-disabled {
+  cursor: not-allowed;
+}
