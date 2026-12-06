@@ -30,3 +30,18 @@ export interface Floor {
   id: number;
   label: string;
 }
+
+export type UserRole = 'user' | 'admin';
+
+export interface User {
+  id: number;
+  email: string;
+  name: string;
+  role: UserRole;
+}
+
+/** Wynik logowania: token JWT + dane zalogowanego użytkownika. */
+export interface AuthResult {
+  token: string;
+  user: User;
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { Page } from '../types';
-import { CURRENT_USER } from '../data/mock';
+import type { Page, User } from '../types';
+import { initialsOf, roleLabel } from '../lib/user';
 import Logo from './Logo';
 import { CalendarIcon, GridIcon, HelpIcon } from './icons';
 
@@ -8,6 +8,7 @@ interface SidebarProps {
   page: Page;
   onNavigate: (page: Page) => void;
   reservationCount: number;
+  user: User;
 }
 
 interface NavItem {
@@ -21,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'reservations', label: 'Moje rezerwacje', icon: <CalendarIcon className="h-5 w-5" /> },
 ];
 
-export default function Sidebar({ page, onNavigate, reservationCount }: SidebarProps) {
+export default function Sidebar({ page, onNavigate, reservationCount, user }: SidebarProps) {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-cream-200 bg-cream-50 px-5 py-8 lg:flex">
       <Logo />
@@ -74,11 +75,11 @@ export default function Sidebar({ page, onNavigate, reservationCount }: SidebarP
         </button>
         <div className="flex items-center gap-3 border-t border-cream-200 px-2 pt-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-200 text-sm font-semibold">
-            {CURRENT_USER.initials}
+            {initialsOf(user.name)}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{CURRENT_USER.name}</p>
-            <p className="truncate text-xs text-muted">{CURRENT_USER.role}</p>
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-xs text-muted">{roleLabel(user.role)}</p>
           </div>
         </div>
       </div>
