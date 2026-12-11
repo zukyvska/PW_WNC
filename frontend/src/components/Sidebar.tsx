@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import type { Page, User } from '../types';
 import { initialsOf, roleLabel } from '../lib/user';
 import Logo from './Logo';
-import { CalendarIcon, GridIcon, HelpIcon } from './icons';
+import { CalendarIcon, GridIcon } from './icons';
+import HelpTip from './HelpTip';
 
 interface SidebarProps {
   page: Page;
@@ -66,13 +67,10 @@ export default function Sidebar({ page, onNavigate, reservationCount, user }: Si
       </nav>
 
       <div className="mt-auto space-y-4">
-        <button
-          type="button"
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted hover:bg-cream-100"
-        >
-          <HelpIcon className="h-5 w-5" />
-          Pomoc i wsparcie
-        </button>
+        <HelpTip>
+          Masz problem z rezerwacją? Napisz na <strong>pomoc@deskly.pl</strong> albo zgłoś się do
+          recepcji na parterze. Rezerwację możesz anulować w każdej chwili.
+        </HelpTip>
         <div className="flex items-center gap-3 border-t border-cream-200 px-2 pt-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-200 text-sm font-semibold">
             {initialsOf(user.name)}
